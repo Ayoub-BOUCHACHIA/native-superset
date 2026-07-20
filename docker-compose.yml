@@ -56,6 +56,42 @@ services:
       - ./app/superset_config.py:/app/pythonpath/superset_config.py
       - ./app/requirements-local.txt:/app/docker/requirements-local.txt
 
+  superset-worker:
+    image: apache/superset:6.0.0
+    container_name: superset_worker
+    user: "root"
+    entrypoint: ["/bin/bash", "-c"]
+    command: >
+      "chown -R superset:superset /app/.venv &&
+       celery --app=superset.tasks.celery_app:app worker --pool=prefork -O fair -c 4"
+    env_file:
+      - .env
+    volumes:
+      - superset_home:/app/superset_home
+      - ./app/superset_config.py:/app/pythonpath/superset_config.py
+      - ./app/requirements-local.txt:/app/docker/requirements-local.txt
+    depends_on:
+      - db
+      - redis
+
+  superset-worker-beat:
+    image: apache/superset:6.0.0
+    container_name: superset_worker_beat
+    user: "root"
+    entrypoint: ["/bin/bash", "-c"]
+    command: >
+      "chown -R superset:superset /app/.venv &&
+       celery --app=superset.tasks.celery_app:app beat --pidfile /tmp/celerybeat.pid -l INFO --schedule=/app/superset_home/celerybeat-schedule"
+    env_file:
+      - .env
+    volumes:
+      - superset_home:/app/superset_home
+      - ./app/superset_config.py:/app/pythonpath/superset_config.py
+      - ./app/requirements-local.txt:/app/docker/requirements-local.txt
+    depends_on:
+      - db
+      - redis
+
 volumes:
   superset_home:
   db_home:
