@@ -1,16 +1,31 @@
-# superset_config.py
 import os
 
 SQLALCHEMY_DATABASE_URI = os.environ.get("SQLALCHEMY_DATABASE_URI")
 
-# Idem pour Redis / Celery si tu les utilises
 REDIS_HOST = os.environ.get("REDIS_HOST", "redis")
 REDIS_PORT = os.environ.get("REDIS_PORT", 6379)
 
-# Langue par défaut de l'interface
+CACHE_CONFIG = {
+    "CACHE_TYPE": "RedisCache",
+    "CACHE_DEFAULT_TIMEOUT": 300,
+    "CACHE_KEY_PREFIX": "superset_",
+    "CACHE_REDIS_HOST": REDIS_HOST,
+    "CACHE_REDIS_PORT": REDIS_PORT,
+    "CACHE_REDIS_DB": 1,
+}
+
+DATA_CACHE_CONFIG = CACHE_CONFIG
+
+class CeleryConfig:
+    broker_url = f"redis://{REDIS_HOST}:{REDIS_PORT}/0"
+    result_backend = f"redis://{REDIS_HOST}:{REDIS_PORT}/0"
+
+CELERY_CONFIG = CeleryConfig
+
+RATELIMIT_STORAGE_URI = f"redis://{REDIS_HOST}:{REDIS_PORT}/2"
+
 BABEL_DEFAULT_LOCALE = "fr"
 
-# Langues disponibles dans le sélecteur de langue (icône drapeau en haut à droite)
 LANGUAGES = {
     "en": {"flag": "us", "name": "English"},
     "fr": {"flag": "fr", "name": "French"},
