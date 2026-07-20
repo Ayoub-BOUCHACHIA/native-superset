@@ -23,8 +23,11 @@ services:
     image: apache/superset:6.0.0
     container_name: superset_app
     restart: always
-    command: ["/app/docker/docker-bootstrap.sh", "app-gunicorn"]
     user: "root"
+    entrypoint: ["/bin/bash", "-c"]
+    command: >
+      "chown -R superset:superset /app/.venv &&
+       /app/docker/docker-bootstrap.sh app-gunicorn"
     environment:
       - COMPOSE_PROJECT_NAME=superset
       - SUPERSET_ENV=production
@@ -45,7 +48,11 @@ services:
   superset-init:
     image: apache/superset:6.0.0
     container_name: superset_init
-    command: ["/app/docker/docker-init.sh"]
+    user: "root"
+    entrypoint: ["/bin/bash", "-c"]
+    command: >
+      "chown -R superset:superset /app/.venv &&
+       /app/docker/docker-init.sh"
     depends_on:
       - db
       - redis
