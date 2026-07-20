@@ -1,5 +1,7 @@
 import os
 
+ENABLE_PROXY_FIX = True
+
 SQLALCHEMY_DATABASE_URI = os.environ.get("SQLALCHEMY_DATABASE_URI")
 
 REDIS_HOST = os.environ.get("REDIS_HOST", "redis")

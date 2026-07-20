@@ -79,7 +79,7 @@ volumes:
 
 ---
 
-## 🔑 3. Générer la clé secrète
+## 3. Générer la clé secrète
 
 Avant de lancer quoi que ce soit, générez une clé de chiffrement pour vos données d'administration :
 

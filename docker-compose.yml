@@ -50,8 +50,8 @@ services:
       - superset_home:/app/superset_home
       - ./app/superset_config.py:/app/pythonpath/superset_config.py
       - ./app/requirements-local.txt:/app/docker/requirements-local.txt
-    ports:
-      - "127.0.0.1:8088:8088"
+    expose:
+      - "8088"
     depends_on:
       superset-init:
         condition: service_completed_successfully
@@ -93,6 +93,17 @@ services:
     depends_on:
       superset-init:
         condition: service_completed_successfully
+
+  nginx:
+    image: nginx:alpine
+    container_name: superset_nginx
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - superset
 
 volumes:
   superset_home:
