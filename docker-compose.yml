@@ -28,17 +28,36 @@ services:
     environment:
       - COMPOSE_PROJECT_NAME=superset
       - SUPERSET_ENV=production
-      - SUPERSET_SECRET_KEY=GenererUneCleSecreteForteIci # ⚠️ À CHANGER (voir étape 3)
-      - SQLALCHEMY_DATABASE_URI=postgresql://superset:VotreMotDePasseDeProdSecurise@db:5432/superset
+      - SUPERSET_SECRET_KEY=GenererUneCleSecreteForteIci
+      - SQLALCHEMY_DATABASE_URI=postgresql://superset:6H9E4DCmj5ucV588tCF6FsAwiqueGsFRCPUOHLiR4UDahCro59pPaBPD@superset_db:5432/superset
       - REDIS_HOST=redis
       - REDIS_PORT=6379
     volumes:
       - superset_home:/app/superset_home
+      - ./app/superset_config.py:/app/pythonpath/superset_config.py
+      - ./app/requirements-local.txt:/app/docker/requirements-local.txt
     ports:
-      - "127.0.0.1:8088:8088" # Exposé en local uniquement, Nginx gèrera le public
+      - "127.0.0.1:8088:8088"
     depends_on:
       - db
       - redis
+
+  superset-init:
+    image: apache/superset:6.0.0
+    container_name: superset_init
+    command: ["/app/docker/docker-init.sh"]
+    depends_on:
+      - db
+      - redis
+    environment:
+      - SUPERSET_SECRET_KEY=GenererUneCleSecreteForteIci
+      - SQLALCHEMY_DATABASE_URI=postgresql://superset:6H9E4DCmj5ucV588tCF6FsAwiqueGsFRCPUOHLiR4UDahCro59pPaBPD@superset_db:5432/superset
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    volumes:
+      - superset_home:/app/superset_home
+      - ./app/superset_config.py:/app/pythonpath/superset_config.py
+      - ./app/requirements-local.txt:/app/docker/requirements-local.txt
 
 volumes:
   superset_home:
