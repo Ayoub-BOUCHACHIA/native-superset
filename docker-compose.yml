@@ -1,4 +1,11 @@
-version: '3.8'
+x-superset-common: &superset-common
+  image: apache/superset:6.1.0
+  env_file:
+    - .env
+  volumes:
+    - superset_home:/app/superset_home
+    - ./app/superset_config.py:/app/pythonpath/superset_config.py
+    - ./app/requirements-local.txt:/app/docker/requirements-local.txt
 
 services:
   redis:
@@ -18,78 +25,54 @@ services:
       - db_home:/var/lib/postgresql/data
 
   superset-init:
-    image: apache/superset:6.0.0
+    <<: *superset-common
     container_name: superset_init
     user: "root"
-    entrypoint: ["/bin/bash", "-c"]
+    entrypoint: [ "/bin/bash", "-c" ]
     command: >
       "chown -R superset:superset /app/.venv &&
        /app/docker/docker-init.sh"
     depends_on:
       - db
       - redis
-    env_file:
-      - .env
-    volumes:
-      - superset_home:/app/superset_home
-      - ./app/superset_config.py:/app/pythonpath/superset_config.py
-      - ./app/requirements-local.txt:/app/docker/requirements-local.txt
 
   superset:
-    image: apache/superset:6.0.0
+    <<: *superset-common
     container_name: superset_app
     restart: always
     user: "root"
-    entrypoint: ["/bin/bash", "-c"]
+    entrypoint: [ "/bin/bash", "-c" ]
     command: >
       "chown -R superset:superset /app/.venv &&
        /app/docker/docker-bootstrap.sh app-gunicorn"
-    env_file:
-      - .env
-    volumes:
-      - superset_home:/app/superset_home
-      - ./app/superset_config.py:/app/pythonpath/superset_config.py
-      - ./app/requirements-local.txt:/app/docker/requirements-local.txt
-    expose:
-      - "8088"
+    ports:
+      - "8088:8088"
     depends_on:
       superset-init:
         condition: service_completed_successfully
 
   superset-worker:
-    image: apache/superset:6.0.0
+    <<: *superset-common
     container_name: superset_worker
     user: "root"
-    entrypoint: ["/bin/bash", "-c"]
+    entrypoint: [ "/bin/bash", "-c" ]
     command: >
       "chown -R superset:superset /app/.venv &&
        uv pip install --no-cache-dir -r /app/docker/requirements-local.txt &&
        su superset -c 'celery --app=superset.tasks.celery_app:app worker --pool=prefork -O fair -c 4'"
-    env_file:
-      - .env
-    volumes:
-      - superset_home:/app/superset_home
-      - ./app/superset_config.py:/app/pythonpath/superset_config.py
-      - ./app/requirements-local.txt:/app/docker/requirements-local.txt
     depends_on:
       superset-init:
         condition: service_completed_successfully
 
   superset-worker-beat:
-    image: apache/superset:6.0.0
+    <<: *superset-common
     container_name: superset_worker_beat
     user: "root"
-    entrypoint: ["/bin/bash", "-c"]
+    entrypoint: [ "/bin/bash", "-c" ]
     command: >
       "chown -R superset:superset /app/.venv &&
        uv pip install --no-cache-dir -r /app/docker/requirements-local.txt &&
        su superset -c 'celery --app=superset.tasks.celery_app:app beat --pidfile /tmp/celerybeat.pid -l INFO --schedule=/app/superset_home/celerybeat-schedule'"
-    env_file:
-      - .env
-    volumes:
-      - superset_home:/app/superset_home
-      - ./app/superset_config.py:/app/pythonpath/superset_config.py
-      - ./app/requirements-local.txt:/app/docker/requirements-local.txt
     depends_on:
       superset-init:
         condition: service_completed_successfully
