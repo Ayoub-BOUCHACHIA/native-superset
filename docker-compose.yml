@@ -77,6 +77,22 @@ services:
       superset-init:
         condition: service_completed_successfully
 
+  mcp:
+    <<: *superset-common
+    container_name: superset_mcp
+    restart: always
+    user: "root"
+    entrypoint: ["/bin/bash", "-c"]
+    command: >
+      "chown -R superset:superset /app/.venv &&
+       uv pip install --no-cache-dir -r /app/docker/requirements-local.txt &&
+       su superset -c 'superset mcp run --host 0.0.0.0 --port 5008'"
+    ports:
+      - "5008:5008"
+    depends_on:
+      superset-init:
+        condition: service_completed_successfully
+
   nginx:
     image: nginx:alpine
     container_name: superset_nginx

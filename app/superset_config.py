@@ -32,3 +32,10 @@ LANGUAGES = {
     "en": {"flag": "us", "name": "English"},
     "fr": {"flag": "fr", "name": "French"},
 }
+
+MCP_AUTH_ENABLED = True
+MCP_JWT_ALGORITHM = "HS256"
+MCP_JWT_SECRET = os.environ.get("MCP_JWT_SECRET", "dev-shared-secret-key")
+MCP_JWT_ISSUER = os.environ.get("MCP_JWT_ISSUER", "dev-issuer")
+MCP_JWT_AUDIENCE = os.environ.get("MCP_JWT_AUDIENCE", "dev-audience")
+MCP_DEV_USERNAME = "admin"

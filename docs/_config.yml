@@ -1,0 +1,4 @@
+title: Native Superset Docs
+description: Deployment and MCP integration guides for Apache Superset
+theme: jekyll-theme-primer
+markdown: kramdown
