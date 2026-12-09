@@ -37,6 +37,10 @@ Browse the full documentation site at [https://ayoub-bouchachia.github.io/native
 - [Connecting Gemini to Superset MCP](./docs/gemini-mcp-setup.md) -- Gemini CLI `settings.json` / `gemini mcp add` configuration and verification.
 - [Connecting ChatGPT to Superset MCP](./docs/chatgpt-mcp-setup.md) -- HTTPS reverse proxy setup, ChatGPT Connectors, and OpenAI Responses API integration.
 
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening an issue or pull request.
+
 ## References
 
 - Official Apache Superset Repository: [https://github.com/apache/superset](https://github.com/apache/superset)
