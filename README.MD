@@ -1,4 +1,26 @@
-# Native Superset
+<div align="center">
+  <a href="https://github.com/apache/superset">
+    <img src="https://cdn.simpleicons.org/apachesuperset/20A7C9" alt="Apache Superset" height="56" />
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://claude.ai">
+    <img src="https://cdn.simpleicons.org/claude/D97757" alt="Claude" height="56" />
+  </a>
+
+  <h1>Native Superset</h1>
+
+  <p>
+    <a href="https://ayoub-bouchachia.github.io/native-superset/">
+      <img src="https://img.shields.io/badge/Docs-GitHub%20Pages-20A7C9?style=for-the-badge" alt="Documentation" />
+    </a>
+    <a href="https://github.com/apache/superset">
+      <img src="https://img.shields.io/badge/Apache%20Superset-6.1.0-1A85A0?style=for-the-badge&logo=apachesuperset&logoColor=white" alt="Apache Superset 6.1.0" />
+    </a>
+    <a href="./docs/claude-code-mcp-setup.md">
+      <img src="https://img.shields.io/badge/MCP-Claude%20%7C%20Gemini%20%7C%20ChatGPT-D97757?style=for-the-badge" alt="MCP Ready" />
+    </a>
+  </p>
+</div>
 
 A production-ready Docker Compose stack for running [Apache Superset](https://github.com/apache/superset) directly from the official `apache/superset` image, complete with PostgreSQL, Redis, Celery workers, Nginx reverse proxy, and an authenticated Model Context Protocol (MCP) server for AI client integration.
 
