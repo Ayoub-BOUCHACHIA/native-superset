@@ -19,7 +19,11 @@ A production-ready Docker Compose stack for running [Apache Superset](https://gi
 
 ## Quick Start
 
-1. **Configure environment variables** in `.env` (PostgreSQL credentials, `SUPERSET_SECRET_KEY`, and `MCP_JWT_*` settings).
+1. **Configure environment variables:**
+   ```bash
+   cp .env.template .env
+   ```
+   Edit `.env` and replace all `CHANGE_ME_*` placeholders (database password, `SUPERSET_SECRET_KEY`, and `MCP_JWT_SECRET`).
 2. **Start the stack:**
    ```bash
    docker compose up -d

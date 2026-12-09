@@ -25,7 +25,7 @@ Thank you for your interest in contributing to Native Superset. This document ou
 
 - Keep pull requests focused on a single topic or change.
 - Write all code, comments, commit messages, and documentation in clear English.
-- Never commit secrets, `.env` files, live JWT tokens, or credentials. Use placeholders or update `.env.example` when adding new environment variables.
+- Never commit secrets, `.env` files, live JWT tokens, or credentials. Use placeholders or update `.env.template` when adding new environment variables.
 - If you add or modify a guide in `docs/`, make sure it is linked in `docs/index.md` and `README.MD` when appropriate.
 
 ## Documentation & GitHub Pages
