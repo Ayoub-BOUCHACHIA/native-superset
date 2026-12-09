@@ -34,6 +34,8 @@ Browse the full documentation site at [https://ayoub-bouchachia.github.io/native
 
 - [Production Deployment Guide](./docs/production-deployment.md) -- Server setup, Nginx + Certbot HTTPS, and PostgreSQL backup strategy.
 - [Connecting Claude Code to Superset MCP](./docs/claude-code-mcp-setup.md) -- JWT token generation, `.mcp.json` / CLI configuration, and troubleshooting.
+- [Connecting Gemini to Superset MCP](./docs/gemini-mcp-setup.md) -- Gemini CLI `settings.json` / `gemini mcp add` configuration and verification.
+- [Connecting ChatGPT to Superset MCP](./docs/chatgpt-mcp-setup.md) -- HTTPS reverse proxy setup, ChatGPT Connectors, and OpenAI Responses API integration.
 
 ## References
 
